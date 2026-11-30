@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<title>Law &amp; Tax II – Kartendesigns</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#fff; --ink:#1a1a1a; --muted:#6b6b6b; --line:#e4e1db;
+    --ok:#0f7b4f; --okbg:#e7f5ee; --bad:#b3261e; --badbg:#fceceb;
+    --chip:#eceae4; --accent:#1a1a1a;
+    --cit:#2f5fd0; --vat:#0f7b4f; --ins:#a8620a; --oth:#7a3fa8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121312; --card:#1c1d1c; --ink:#eee; --muted:#9a9a96; --line:#33352f;
+      --ok:#5fd6a4; --okbg:#12301f; --bad:#ff8f86; --badbg:#33191a;
+      --chip:#26281f; --accent:#eee;
+      --cit:#8fb0ff; --vat:#5fd6a4; --ins:#e0a45c; --oth:#c49bf0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%;
+    padding:18px 14px 48px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:19px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.5}
+  nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+  nav button{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;font-family:inherit;
+    white-space:nowrap;
+  }
+  nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 16px;margin:0 0 14px;
+  }
+  .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .chip{background:var(--chip);border-radius:6px;padding:3px 8px;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .chip.cit{color:var(--cit)} .chip.vat{color:var(--vat)}
+  .chip.ins{color:var(--ins)} .chip.oth{color:var(--oth)}
+  .q{font-size:17px;line-height:1.45;margin:0 0 14px;font-weight:650}
+  .hint{font-size:12.5px;color:var(--muted);margin:-6px 0 14px;font-style:italic}
+
+  /* options */
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;
+    background:transparent;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.4;
+    text-align:left;width:100%;min-height:46px;
+  }
+  .opt .k{
+    flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid currentColor;
+    font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;
+    color:var(--muted);
+  }
+  .opt[data-state="picked"]{border-color:var(--ink);background:var(--chip)}
+  .opt[data-state="picked"] .k{color:var(--ink);border-color:var(--ink)}
+  .opt[data-state="right"]{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+  .opt[data-state="right"] .k{border-color:var(--ok);color:var(--ok)}
+  .opt[data-state="wrong"]{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+  .opt[data-state="wrong"] .k{border-color:var(--bad);color:var(--bad)}
+  .opt[data-state="missed"]{border-color:var(--ok);border-style:dashed;color:var(--ok)}
+  .opt[data-state="missed"] .k{border-color:var(--ok);color:var(--ok)}
+
+  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    border:0;border-radius:11px;background:var(--accent);color:var(--bg);
+    padding:13px 18px;font:inherit;font-size:14.5px;font-weight:650;flex:1 1 auto;
+  }
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .reveal{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.5}
+  .reveal[hidden]{display:none}
+  .verdict{font-weight:700;font-size:14px;margin-bottom:8px;display:block}
+  .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+  .why{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .src{font-size:11.5px;color:var(--muted);margin-top:12px}
+  .solution{font-size:15px;line-height:1.6}
+  .solution b{color:var(--ok)}
+  .steps{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px;line-height:1.6}
+  .steps li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .steps li:last-child{border:0;font-weight:700}
+  .steps span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cloze{border-bottom:2px solid var(--accent);padding:0 14px;font-weight:700}
+  .cloze[data-open="true"]{color:var(--ok);border-color:var(--ok)}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0}
+  .panel[hidden]{display:none}
+  footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kartendesigns – Law &amp; Tax II</h1>
+  <p class="sub">Echte Karten aus deinen Decks, vier Varianten. Antippen, ausprobieren. Genau dieses CSS kann in die <code>.apkg</code> – AnkiDroid, Anki Desktop und AnkiMobile rendern es identisch.</p>
+
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="a">Standard (heute)</button>
+    <button role="tab" aria-selected="false" data-tab="b">Multiple Choice</button>
+    <button role="tab" aria-selected="false" data-tab="c">Lückentext</button>
+    <button role="tab" aria-selected="false" data-tab="d">Rechenkarte</button>
+  </nav>
+
+  <!-- A: current -->
+  <section class="panel" id="p-a">
+    <div class="card">
+      <div class="meta"><span class="chip cit">CIT</span><span>Mock Q3</span></div>
+      <p class="q">Which Austrian connecting factors establish unlimited corporate tax liability?</p>
+      <p class="hint">A. Registered office in Austria &nbsp; B. Place of management in Austria &nbsp; C. Bank account in Austria &nbsp; D. Either factor is sufficient.</p>
+      <p class="hint">Select all correct answers.</p>
+      <div class="actions"><button class="btn" data-reveal="a">Show answer</button></div>
+      <div class="reveal" id="r-a" hidden>
+        <b>Correct: A, B, D</b><br>
+        A. Registered office in Austria<br>B. Place of management in Austria<br>D. Either factor is sufficient.
+      </div>
+    </div>
+    <p class="note">Das ist der Ist-Zustand: Optionen im Fließtext, Lösung als Liste. Man liest, man prüft sich nicht. Kein Feedback, warum C falsch ist.</p>
+  </section>
+
+  <!-- B: interactive MC -->
+  <section class="panel" id="p-b" hidden>
+    <div class="card">
+      <div class="meta"><span class="chip cit">CIT</span><span>Mock Q3</span><span style="margin-left:auto">12 / 99</span></div>
+      <p class="q">Which Austrian connecting factors establish unlimited corporate tax liability?</p>
+      <p class="hint">Alle zutreffenden auswählen.</p>
+      <div class="opts" id="mc">
+        <button class="opt" data-correct="1"><span class="k">A</span><span>Registered office in Austria</span></button>
+        <button class="opt" data-correct="1"><span class="k">B</span><span>Place of management in Austria</span></button>
+        <button class="opt" data-correct="0"><span class="k">C</span><span>Bank account in Austria</span></button>
+        <button class="opt" data-correct="1"><span class="k">D</span><span>Either factor is sufficient.</span></button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="check-b">Prüfen</button>
+        <button class="btn ghost" id="reset-b">Nochmal</button>
+      </div>
+      <div class="reveal" id="r-b" hidden>
+        <span class="verdict" id="v-b"></span>
+        <div class="why"><b>Warum C falsch ist:</b> Ein Bankkonto begründet keine Körperschaftsteuerpflicht – § 1 KStG knüpft an Sitz <em>oder</em> Ort der Geschäftsleitung an. Ein Konto ist reine Vermögensverwaltung, kein Anknüpfungspunkt.</div>
+        <div class="why"><b>Merksatz:</b> Sitz oder Leitung genügt – schon eines von beiden reicht (Alternative, keine Kumulation).</div>
+        <p class="src">Quelle: CIT lecture · LIMITED TAX LIABILITY: TWO MEANINGS</p>
+      </div>
+    </div>
+    <p class="note">Tippen, prüfen, farbiges Feedback pro Option. Falsch getippte bleiben rot, vergessene richtig-grün gestrichelt. Das ist Lernen, nicht Lesen.</p>
+  </section>
+
+  <!-- C: cloze -->
+  <section class="panel" id="p-c" hidden>
+    <div class="card">
+      <div class="meta"><span class="chip oth">Other Taxes</span><span>Extra 040</span></div>
+      <p class="q" style="font-weight:500">GrESt bei unentgeltlichem Erwerb:</p>
+      <p class="solution">
+        Erste <span class="cloze" data-open="false" data-answer="€250.000">…</span>:
+        <span class="cloze" data-open="false" data-answer="0,5 %">…</span><br>
+        nächste <span class="cloze" data-open="false" data-answer="€150.000">…</span>:
+        <span class="cloze" data-open="false" data-answer="2 %">…</span><br>
+        darüber:
+        <span class="cloze" data-open="false" data-answer="3,5 %">…</span>
+      </p>
+      <div class="actions"><button class="btn" id="check-c">Alles aufdecken</button></div>
+      <p class="src">Quelle: Other Taxes lecture · GREST: TAX CALCULATION</p>
+    </div>
+    <p class="note">Lückentext-Karten (Cloze): du rechnest/zählst im Kopf, dann deckst du auf. Gut für Schwellenwerte, Fristen, Sätze – da, wo Multiple Choice zu leicht ist.</p>
+  </section>
+
+  <!-- D: calculation -->
+  <section class="panel" id="p-d" hidden>
+    <div class="card">
+      <div class="meta"><span class="chip vat">VAT</span><span>Mock Q32</span></div>
+      <p class="q">Produzent A verkauft an Händler B um €1.000 netto (20 %). B verkauft weiter um €1.500 netto. Berechne Umsatzsteuer A, Umsatzsteuer B, Vorsteuer B, Zahllast B und die gesamte USt beim Finanzamt.</p>
+      <div class="actions"><button class="btn" data-reveal="d">Lösung</button></div>
+      <div class="reveal" id="r-d" hidden>
+        <div class="solution"><b>Ergebnis: 200 · 300 · 200 · 100 · gesamt 300</b></div>
+        <ul class="steps">
+          <li><span>USt A (20 % von 1.000)</span><span>200</span></li>
+          <li><span>USt B (20 % von 1.500)</span><span>300</span></li>
+          <li><span>Vorsteuer B (aus A-Rechnung)</span><span>−200</span></li>
+          <li><span>Zahllast B (300 − 200)</span><span>100</span></li>
+          <li><span>Finanzamt gesamt (200 + 100)</span><span>300</span></li>
+        </ul>
+        <div class="why">Die Kette zeigt, warum die Belastung beim Endverbraucher landet: jeder zahlt auf seinen Mehrwert, die Vorsteuer rechnet die Vorstufe wieder heraus.</div>
+      </div>
+    </div>
+    <p class="note">Rechenkarten mit aufklappbarer Schrittliste statt nackter Zahl – du siehst, wo dein Fehler saß. Deine 7 Rechenkarten aus Q32–Q38 sind dafür perfekt.</p>
+  </section>
+
+  <footer>287 Karten · 3 Decks · Vorschau, keine Lern-App</footer>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll('nav button')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== 'p-' + t.dataset.tab);
+  }));
+
+  document.querySelectorAll('[data-reveal]').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById('r-' + b.dataset.reveal);
+    el.hidden = !el.hidden;
+    b.textContent = el.hidden ? (b.dataset.reveal === 'd' ? 'Lösung' : 'Show answer') : 'Ausblenden';
+  }));
+
+  // B
+  const opts = [...document.querySelectorAll('#mc .opt')];
+  const revealB = document.getElementById('r-b');
+  const verdict = document.getElementById('v-b');
+  opts.forEach(o => o.addEventListener('click', () => {
+    if (revealB.hidden === false) return;
+    o.dataset.state = o.dataset.state === 'picked' ? '' : 'picked';
+  }));
+  document.getElementById('check-b').addEventListener('click', () => {
+    let right = 0, total = 0;
+    opts.forEach(o => {
+      const correct = o.dataset.correct === '1';
+      const picked = o.dataset.state === 'picked';
+      if (correct) total++;
+      if (correct && picked) { o.dataset.state = 'right'; right++; }
+      else if (correct && !picked) o.dataset.state = 'missed';
+      else if (!correct && picked) o.dataset.state = 'wrong';
+      else o.dataset.state = '';
+    });
+    const perfect = right === total && !opts.some(o => o.dataset.state === 'wrong');
+    verdict.className = 'verdict ' + (perfect ? 'ok' : 'bad');
+    verdict.textContent = perfect ? 'Richtig – alle Treffer, nichts dazuerfunden.' : 'Nicht ganz: ' + right + ' von ' + total + ' Treffern.';
+    revealB.hidden = false;
+  });
+  document.getElementById('reset-b').addEventListener('click', () => {
+    opts.forEach(o => o.dataset.state = '');
+    revealB.hidden = true;
+  });
+
+  // C
+  document.getElementById('check-c').addEventListener('click', (e) => {
+    const gaps = [...document.querySelectorAll('.cloze')];
+    const open = gaps.some(g => g.dataset.open === 'false');
+    gaps.forEach(g => {
+      g.dataset.open = String(open);
+      g.textContent = open ? g.dataset.answer : '…';
+    });
+    e.target.textContent = open ? 'Verbergen' : 'Alles aufdecken';
+  });
+</script>
+</body>
+</html>
