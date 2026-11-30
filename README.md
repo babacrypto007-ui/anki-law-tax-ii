@@ -8,6 +8,20 @@ Drei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuer
 | `Law_Tax_II_02_Personal_Weaknesses.apkg` | 63 | Eigene Schwachstellen / Nachlernkarten |
 | `Law_Tax_II_03_Extra_Knowledge.apkg` | 125 | Zusatzwissen aus den Vorlesungen (CIT, VAT, Insolvenz, Fristen) |
 
+## Lern-App (Demo)
+
+<https://babacrypto007-ui.github.io/anki-law-tax-ii/app/>
+
+Alle 287 Karten als Quiz: Multiple Choice mit Prüfen-Feedback, Frage/Antwort zum Selbstbewerten,
+Runden zu 20 Karten, Filter pro Deck und „Falsch üben".
+
+**Fortschritt ohne Login:** liegt im `localStorage` des jeweiligen Browsers. Jede Person hat
+automatisch ihren eigenen Stand, nichts wird geteilt oder hochgeladen. Übertragung zwischen
+Geräten über den Export-/Import-Code im Fortschritts-Sheet. Zurücksetzen löscht lokal.
+
+Installierbar als Web-App (Manifest + Service Worker, nach dem ersten Laden offlinefähig).
+Kartendesigns-Vorschau: <https://babacrypto007-ui.github.io/anki-law-tax-ii/>
+
 ## Import am Handy (AnkiDroid)
 
 1. Datei antippen → „Herunterladen" (Download-Ordner).
@@ -21,7 +35,7 @@ Anki Desktop mit demselben Konto verbinden, dann sind beide Geräte identisch.
 
 ## Hinweise
 
-- Beide Pakete sind unabhängig; Reihenfolge des Imports egal.
+- Alle Pakete sind unabhängig; Reihenfolge des Imports egal.
 - Erneuter Import hängt keine Duplikate an (Anki erkennt identische Notizen).
 - Tags: `mock CIT …`, `mock PIT …` etc. – zum Filtern nach Thema.
 

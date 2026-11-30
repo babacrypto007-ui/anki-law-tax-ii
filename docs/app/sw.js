@@ -1,5 +1,5 @@
 /* Offline-Cache für /app/ – kein Server, nur Dateien. */
-const CACHE = 'lt2-v1';
+const CACHE = 'lt2-v2';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data.json', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {

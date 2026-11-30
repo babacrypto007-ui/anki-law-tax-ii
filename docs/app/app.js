@@ -447,12 +447,14 @@
       if (!data || !data.p) return false;
       Object.entries(data.p).forEach(([id, v]) => {
         const r = rec(id);
-        const [b, s, right, wrong, t] = Array.isArray(v) ? v : [0, 0, 0, 0, 0];
-        r.b = Math.max(r.b, b | 0);
-        r.s = (r.s | 0) + (s | 0);
-        r.r = (r.r | 0) + (right | 0);
-        r.w = (r.w | 0) + (wrong | 0);
-        r.t = Math.max(r.t | 0, t | 0);
+        const arr = Array.isArray(v) ? v : [0, 0, 0, 0, 0];
+        const num = x => (Number.isFinite(+x) ? +x : 0);
+        const [b, s, right, wrong, t] = arr.map(num);
+        r.b = Math.max(num(r.b), b);
+        r.s = num(r.s) + s;
+        r.r = num(r.r) + right;
+        r.w = num(r.w) + wrong;
+        r.t = Math.max(num(r.t), t);
       });
       saveProgress();
       return true;

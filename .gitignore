@@ -1,3 +1,7 @@
 *.apkg
 build_data.py
-
+test_app.js
+test_import.js
+node_modules/
+package.json
+package-lock.json
