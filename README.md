@@ -16,6 +16,11 @@ Alle 287 Karten als Quiz: Multiple Choice mit Prüfen-Feedback, Frage/Antwort zu
 Runden zu 20 Karten, Filter pro Deck, Filter nach Typ (Multiple Choice / Rechenbeispiele /
 Frage-Antwort) und „Falsch üben".
 
+**Anki-Planung:** nach jeder Antwort Nochmal / Schwer / Gut / Leicht mit sichtbarem Intervall.
+Falsch beantwortete Karten kommen in 1 Minute (bzw. 10 Minuten beim zweiten Fehler) wieder und
+tauchen in derselben Runde noch einmal auf. Rechenkarten verlangen Zahleneingabe (±2 % Toleranz,
+`1.000`, `1k`, `1000€` werden akzeptiert).
+
 ## Mock Exams getrennt (v2)
 
 Deck 01 ist zusätzlich aufgeteilt – 76 Karten mit Optionen, 23 mit Rechenslösung:
