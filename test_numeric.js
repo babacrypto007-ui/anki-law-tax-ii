@@ -50,8 +50,8 @@ const fmt = f => f.u === '%' ? String(f.v).replace('.', ',') + ' %' : String(f.v
     if (!card) {                                               // Frage/Antwort-Karte im Rechen-Deck
       const ans = doc.querySelector('.answer');
       if (ans && ans.hidden) { dockBtn().click(); await tick(); }
-      const known = [...doc.querySelectorAll('#dock button')].find(b => b.textContent === 'Gewusst');
-      (known || dockBtn()).click();
+      const good = doc.querySelector('.grade[data-q="good"]');
+      (good || dockBtn()).click();
       await tick();
       if (++safety > 140) { check('Abbruch: Endlosschleife', false); break; }
       continue;
@@ -79,7 +79,12 @@ const fmt = f => f.u === '%' ? String(f.v).replace('.', ',') + ' %' : String(f.v
     const isRight = /Richtig/.test(verdict);
     if (isRight !== expectRight) check('Wertung ' + card.label, false, verdict + ' | Eingaben: ' + fill.join(', '));
     if (!expectRight) wrongTested = true;
-    dockBtn().click();
+
+    const grades = [...doc.querySelectorAll('.grade')];
+    if (grades.length !== 4) { check('Bewertungsknöpfe ' + card.label, false, grades.length); break; }
+    const want = expectRight ? 'good' : 'again';
+    if (!doc.querySelector('.grade[data-q="' + want + '"].primary')) check('Vorauswahl ' + card.label, false, want);
+    doc.querySelector('.grade[data-q="' + want + '"]').click();
     await tick();
   }
 
@@ -93,7 +98,8 @@ const fmt = f => f.u === '%' ? String(f.v).replace('.', ',') + ' %' : String(f.v
   check('Fortschritt geschrieben', !!rawProg);
   const entries = rawProg ? Object.values(JSON.parse(rawProg)) : [];
   check('genau eine Karte falsch', entries.filter(e => e.w > 0).length === 1, JSON.stringify(entries.filter(e => e.w > 0)));
-  check('alle richtigen Karten in Box 1', entries.filter(e => e.b === 1).length === entries.filter(e => e.w === 0).length, entries.filter(e => e.b === 1).length + ' von ' + entries.filter(e => e.w === 0).length);
+  check('richtige Karten mit Intervall', entries.filter(e => e.r > 0).every(e => e.ivl >= 1), entries.filter(e => e.r > 0).map(e => e.ivl).join(','));
+  check('falsche Karte kam in der Runde erneut', entries.filter(e => e.w > 0).every(e => e.s >= 2), JSON.stringify(entries.filter(e => e.w > 0)));
 
   console.log(out.join('\n'));
 })();

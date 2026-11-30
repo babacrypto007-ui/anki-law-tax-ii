@@ -1,7 +1,7 @@
 /* Offline-Cache für /app/ – kein Server, nur Dateien.
    Netz zuerst, Cache als Rückfall: so kommt jede Änderung sofort an,
    offline funktioniert es trotzdem nach dem ersten Laden. */
-const CACHE = 'lt2-v5';
+const CACHE = 'lt2-v6';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data.json', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {
@@ -40,5 +40,3 @@ self.addEventListener('fetch', e => {
     }
   })());
 });
-
-

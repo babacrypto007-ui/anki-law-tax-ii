@@ -142,6 +142,22 @@ body{
 .done .nums b{display:block;font-size:22px}
 .done .nums span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 
+/* grade buttons (Anki style) */
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}
+.grade{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:10px 4px;font:inherit;min-height:56px;
+}
+.grade .gl{font-size:12.5px;font-weight:700}
+.grade .gt{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grade.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grade.primary .gt{color:var(--bg);opacity:.7}
+.grade[data-q="again"].primary{background:var(--bad);border-color:var(--bad)}
+.grade[data-q="good"].primary{background:var(--ok);border-color:var(--ok)}
+.grade[data-q="easy"].primary{background:var(--ok);border-color:var(--ok)}
+.grade:active{transform:scale(.97)}
+
 /* modal */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.42);display:grid;place-items:end center;padding:0}
 .sheet[hidden]{display:none}
