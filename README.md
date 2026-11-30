@@ -1,0 +1,29 @@
+# Law & Tax II – Anki Decks
+
+Zwei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuerrecht, CIT/PIT).
+
+| Deck | Karten | Inhalt |
+|---|---|---|
+| `Law_Tax_II_01_Original_Mock_Exams.apkg` | 99 | Original-Mock-Klausurfragen mit Lösungen |
+| `Law_Tax_II_02_Personal_Weaknesses.apkg` | 63 | Eigene Schwachstellen / Nachlernkarten |
+
+## Import am Handy (AnkiDroid)
+
+1. Datei antippen → „Herunterladen" (Download-Ordner).
+2. AnkiDroid öffnen → ⋮ → **Importieren** → Datei wählen. Alternativ die `.apkg` im Dateimanager antippen.
+3. Deck erscheint auf dem Startbildschirm.
+
+## Sync zwischen Handy und PC
+
+AnkiDroid → Einstellungen → Synchronisation → AnkiWeb-Konto anlegen/anmelden.
+Anki Desktop mit demselben Konto verbinden, dann sind beide Geräte identisch.
+
+## Hinweise
+
+- Beide Pakete sind unabhängig; Reihenfolge des Imports egal.
+- Erneuter Import hängt keine Duplikate an (Anki erkennt identische Notizen).
+- Tags: `mock CIT …`, `mock PIT …` etc. – zum Filtern nach Thema.
+
+## Quelle
+
+`Law_Tax_II_Anki_Import.txt` (Tab-getrennt, Notiztyp „Basic", Deck-Spalte).
