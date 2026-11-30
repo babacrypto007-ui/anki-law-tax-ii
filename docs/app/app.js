@@ -9,7 +9,7 @@
   const MASTERED = 3;        // Box >= 3 gilt als "sicher"
 
   const state = {
-    cards: [], deck: 'all', wrongOnly: false,
+    cards: [], deck: 'all', wrongOnly: false, type: 'all',
     queue: [], idx: 0, phase: 'ask', picked: new Set(),
     progress: {}, round: { right: 0, wrong: 0 },
   };
@@ -54,6 +54,7 @@
   function pool() {
     return state.cards.filter(c => {
       if (state.deck !== 'all' && c.deck !== state.deck) return false;
+      if (state.type !== 'all' && c.type !== state.type) return false;
       if (state.wrongOnly) {
         const r = peek(c.id);
         if (!r || !r.w || r.b >= MASTERED) return false;
@@ -102,7 +103,36 @@
         } else {
           state.wrongOnly = false;
           state.deck = key;
+          state.type = 'all';
         }
+        state.phase = 'ask';
+        state.picked = new Set();
+        buildQueue();
+        renderFilters();
+        render();
+      });
+      wrap.appendChild(b);
+    });
+    renderTypeFilters();
+  }
+
+  function renderTypeFilters() {
+    const wrap = $('typefilters');
+    wrap.textContent = '';
+    const base = state.cards.filter(c => state.deck === 'all' || c.deck === state.deck);
+    const items = [
+      ['all', 'Alle Typen'],
+      ['mc', 'Multiple Choice'],
+      ['calc', 'Rechenbeispiele'],
+      ['qa', 'Frage / Antwort'],
+    ];
+    const count = k => base.filter(c => k === 'all' || c.type === k).length;
+    items.forEach(([key, label]) => {
+      if (key !== 'all' && count(key) === 0) return;
+      const b = mk('button', 'f', `${label} · ${count(key)}`);
+      b.setAttribute('aria-pressed', String(state.type === key));
+      b.addEventListener('click', () => {
+        state.type = key;
         state.phase = 'ask';
         state.picked = new Set();
         buildQueue();
