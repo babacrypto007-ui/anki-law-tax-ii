@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Law &amp; Tax II">
+  <rect width="512" height="512" rx="112" fill="#161616"/>
+  <rect x="96" y="120" width="240" height="290" rx="22" fill="#3a3d36"/>
+  <rect x="140" y="96" width="240" height="290" rx="22" fill="#f6f5f2"/>
+  <g fill="#161616">
+    <rect x="172" y="146" width="120" height="18" rx="9"/>
+    <rect x="172" y="190" width="176" height="12" rx="6" opacity=".55"/>
+    <rect x="172" y="216" width="150" height="12" rx="6" opacity=".55"/>
+    <rect x="172" y="262" width="176" height="12" rx="6" opacity=".28"/>
+    <rect x="172" y="288" width="130" height="12" rx="6" opacity=".28"/>
+    <rect x="172" y="334" width="176" height="12" rx="6" opacity=".28"/>
+  </g>
+</svg>

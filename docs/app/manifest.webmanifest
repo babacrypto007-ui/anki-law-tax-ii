@@ -1,0 +1,14 @@
+{
+  "name": "Law & Tax II – Lernen",
+  "short_name": "Law & Tax II",
+  "description": "287 Karten zu CIT, VAT, Insolvenz und anderen Steuern. Fortschritt bleibt auf dem Gerät.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#f6f5f2",
+  "lang": "de",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
