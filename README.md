@@ -10,10 +10,22 @@ Drei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuer
 
 ## Lern-App (Demo)
 
-<https://babacrypto007-ui.github.io/anki-law-tax-ii/app/>
+<https://lawlearner.engel-luis1.workers.dev/app/>
 
 Alle 287 Karten als Quiz: Multiple Choice mit Prüfen-Feedback, Frage/Antwort zum Selbstbewerten,
-Runden zu 20 Karten, Filter pro Deck und „Falsch üben".
+Runden zu 20 Karten, Filter pro Deck, Filter nach Typ (Multiple Choice / Rechenbeispiele /
+Frage-Antwort) und „Falsch üben".
+
+## Mock Exams getrennt (v2)
+
+Deck 01 ist zusätzlich aufgeteilt – 76 Karten mit Optionen, 23 mit Rechenslösung:
+
+| Datei | Karten |
+|---|---|
+| `Law_Tax_II_01a_Mock_Exams_MC.apkg` | 76 Multiple Choice |
+| `Law_Tax_II_01b_Mock_Exams_Calc.apkg` | 23 Rechenbeispiele |
+
+Die Dateien aus v1 (99 + 63 + 125) bleiben unverändert und sind weiter gültig.
 
 **Fortschritt ohne Login:** liegt im `localStorage` des jeweiligen Browsers. Jede Person hat
 automatisch ihren eigenen Stand, nichts wird geteilt oder hochgeladen. Übertragung zwischen
