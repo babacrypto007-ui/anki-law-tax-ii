@@ -1,11 +1,12 @@
 # Law & Tax II – Anki Decks
 
-Zwei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuerrecht, CIT/PIT).
+Drei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuerrecht, CIT/PIT/VAT).
 
 | Deck | Karten | Inhalt |
 |---|---|---|
 | `Law_Tax_II_01_Original_Mock_Exams.apkg` | 99 | Original-Mock-Klausurfragen mit Lösungen |
 | `Law_Tax_II_02_Personal_Weaknesses.apkg` | 63 | Eigene Schwachstellen / Nachlernkarten |
+| `Law_Tax_II_03_Extra_Knowledge.apkg` | 125 | Zusatzwissen aus den Vorlesungen (CIT, VAT, Insolvenz, Fristen) |
 
 ## Import am Handy (AnkiDroid)
 
