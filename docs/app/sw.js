@@ -1,9 +1,16 @@
-/* Offline-Cache für /app/ – kein Server, nur Dateien. */
-const CACHE = 'lt2-v2';
+/* Offline-Cache für /app/ – kein Server, nur Dateien.
+   Netz zuerst, Cache als Rückfall: so kommt jede Änderung sofort an,
+   offline funktioniert es trotzdem nach dem ersten Laden. */
+const CACHE = 'lt2-v3';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data.json', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(SHELL))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -17,16 +24,19 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(
-    caches.match(e.request).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
-  );
+
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const res = await fetch(e.request, { cache: 'no-cache' });
+      if (res && res.ok && res.type !== 'opaqueredirect') {
+        cache.put(e.request, res.clone()).catch(() => {});
+      }
+      return res;
+    } catch (_) {
+      const hit = await cache.match(e.request, { ignoreSearch: true });
+      if (hit) return hit;
+      throw _;
+    }
+  })());
 });

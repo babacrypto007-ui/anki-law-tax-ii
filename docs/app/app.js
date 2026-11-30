@@ -121,16 +121,20 @@
     wrap.textContent = '';
     const base = state.cards.filter(c => state.deck === 'all' || c.deck === state.deck);
     const items = [
-      ['all', 'Alle Typen'],
-      ['mc', 'Multiple Choice'],
-      ['calc', 'Rechenbeispiele'],
-      ['qa', 'Frage / Antwort'],
+      ['all', 'Alle', 'gemischt'],
+      ['mc', 'Multiple Choice', 'Optionen antippen'],
+      ['calc', 'Rechenbeispiele', 'rechnen, dann lösen'],
+      ['qa', 'Frage / Antwort', 'selbst bewerten'],
     ];
     const count = k => base.filter(c => k === 'all' || c.type === k).length;
-    items.forEach(([key, label]) => {
-      if (key !== 'all' && count(key) === 0) return;
-      const b = mk('button', 'f', `${label} · ${count(key)}`);
+    items.forEach(([key, label, sub]) => {
+      const n = count(key);
+      if (key !== 'all' && n === 0) return;
+      const b = mk('button', 'tile');
       b.setAttribute('aria-pressed', String(state.type === key));
+      b.appendChild(mk('span', 'tile-n', String(n)));
+      b.appendChild(mk('span', 'tile-l', label));
+      b.appendChild(mk('span', 'tile-s', sub));
       b.addEventListener('click', () => {
         state.type = key;
         state.phase = 'ask';
@@ -185,6 +189,7 @@
     const meta = mk('div', 'meta');
     const topicCls = { CIT: 'cit', VAT: 'vat', Insolvency: 'ins', 'Other Taxes': 'oth' }[c.topic] || '';
     meta.appendChild(mk('span', 'chip ' + topicCls, c.topic));
+    if (c.type === 'calc') meta.appendChild(mk('span', 'chip calc', 'Σ Rechnung'));
     meta.appendChild(mk('span', '', c.label.replace(/^[^·]*·\s*/, '')));
     meta.appendChild(mk('span', 'n', `${state.idx + 1} / ${state.queue.length}`));
     card.appendChild(meta);
