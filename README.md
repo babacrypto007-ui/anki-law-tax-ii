@@ -10,7 +10,7 @@ Drei getrennte Anki-Decks aus den ChatGPT-Lernsessions (österreichisches Steuer
 
 ## Lern-App (Demo)
 
-<https://lawlearner.engel-luis1.workers.dev/app/>
+<https://babacrypto007-ui.github.io/anki-law-tax-ii/app/>
 
 Alle 287 Karten als Quiz: Multiple Choice mit Prüfen-Feedback, Frage/Antwort zum Selbstbewerten,
 Runden zu 20 Karten, Filter pro Deck, Filter nach Typ (Multiple Choice / Rechenbeispiele /
