@@ -190,7 +190,7 @@
     const topicCls = { CIT: 'cit', VAT: 'vat', Insolvency: 'ins', 'Other Taxes': 'oth' }[c.topic] || '';
     meta.appendChild(mk('span', 'chip ' + topicCls, c.topic));
     if (c.type === 'calc') meta.appendChild(mk('span', 'chip calc', 'Σ Rechnung'));
-    meta.appendChild(mk('span', '', c.label.replace(/^[^·]*·\s*/, '')));
+    meta.appendChild(mk('span', 'lb', c.label.replace(/^[^·]*·\s*/, '')));
     meta.appendChild(mk('span', 'n', `${state.idx + 1} / ${state.queue.length}`));
     card.appendChild(meta);
 
@@ -199,7 +199,11 @@
 
     const r = peek(c.id);
 
-    if (c.options && c.options.length) {
+    if (c.fields && c.fields.length) {
+      stage.appendChild(card);
+      renderNumeric(card, c);
+      renderDockNum();
+    } else if (c.options && c.options.length) {
       card.appendChild(mk('p', 'hint', 'Alle zutreffenden auswählen.'));
       const opts = mk('div', 'opts');
       c.options.forEach(o => {
@@ -243,6 +247,148 @@
     if (r && r.b >= MASTERED) {
       card.appendChild(mk('p', 'src', `schon ${r.r}× richtig · ${r.w}× falsch`));
     }
+  }
+
+  /* ---------- Numerische Antworten ---------- */
+  const TOL = 0.02; // ±2 %
+
+  function numberCandidates(raw, unit) {
+    let s = String(raw == null ? '' : raw).toLowerCase().trim();
+    if (!s) return [];
+    s = s.replace(/[\u00a0\u202f]/g, ' ')
+      .replace(/[€$£]/g, '')
+      .replace(/eur|euros?|prozent|percent/g, ' ')
+      .replace(/%/g, ' ')
+      .replace(/\s+/g, '');
+
+    let mult = 1;
+    const sm = s.match(/(mio|tsd|tausend|k|m)$/);
+    if (sm) {
+      const t = sm[1];
+      mult = (t === 'k' || t === 'tsd' || t === 'tausend') ? 1e3 : 1e6;
+      s = s.slice(0, -t.length);
+    }
+    s = s.replace(/[^0-9.,-]/g, '');
+    if (!s || /^[-.,]+$/.test(s)) return [];
+
+    const out = new Set();
+    const add = v => {
+      if (!Number.isFinite(v)) return;
+      out.add(v * mult);
+      if (unit === '%' && Math.abs(v) <= 2) out.add(v * 100 * mult);
+    };
+    const hasSep = /[.,]/.test(s);
+    if (hasSep) {
+      add(Number(s.replace(/[.,]/g, '')));            // 1.000 → 1000
+      const parts = s.split(/[.,]/);
+      const dec = parts.pop();
+      add(Number(parts.join('') + '.' + dec));        // 44.175 → 44.175
+    } else {
+      add(Number(s));
+    }
+    return [...out].filter(Number.isFinite);
+  }
+
+  function fieldOk(raw, field) {
+    const exp = Number(field.v);
+    if (!Number.isFinite(exp)) return false;
+    const window_ = Math.max(Math.abs(exp) * TOL, 1e-6);
+    return numberCandidates(raw, field.u).some(v => Math.abs(v - exp) <= window_);
+  }
+
+  function renderNumeric(card, c) {
+    card.appendChild(mk('p', 'hint', 'Werte eintragen – Komma oder Punkt, € optional. Toleranz ±2 %.'));
+    const wrap = mk('div', 'fields');
+    c.fields.forEach((f, i) => {
+      const row = mk('label', 'field');
+      row.dataset.i = String(i);
+      row.appendChild(mk('span', 'fl', f.l));
+      const box = mk('span', 'fi');
+      const inp = mk('input');
+      inp.type = 'text';
+      inp.setAttribute('inputmode', 'decimal');
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('spellcheck', 'false');
+      inp.placeholder = f.u === '%' ? 'z. B. 20' : 'z. B. 1.000';
+      inp.addEventListener('input', () => {
+        row.dataset.s = '';
+        const b = $('dock').querySelector('button');
+        if (b) b.disabled = !allFilled();
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && allFilled()) { e.preventDefault(); submitNumeric(); }
+      });
+      box.appendChild(inp);
+      if (f.u) box.appendChild(mk('span', 'fu', f.u));
+      row.appendChild(box);
+      wrap.appendChild(row);
+    });
+    card.appendChild(wrap);
+
+    if (c.extra) {
+      const extra = mk('div', 'extra');
+      extra.appendChild(mk('div', 'ex-l', 'Eigener Punkt · ' + c.extra.l));
+      const val = mk('div', 'ex-v', c.extra.v);
+      val.hidden = true;
+      extra.appendChild(val);
+      const btn = mk('button', 'ex-b', 'Lösung anzeigen');
+      btn.addEventListener('click', () => {
+        val.hidden = !val.hidden;
+        btn.textContent = val.hidden ? 'Lösung anzeigen' : 'Verbergen';
+      });
+      extra.appendChild(btn);
+      card.appendChild(extra);
+    }
+  }
+
+  function allFilled() {
+    const inputs = [...document.querySelectorAll('.field input')];
+    return inputs.length > 0 && inputs.every(i => i.value.trim().length > 0);
+  }
+
+  function renderDockNum() {
+    const dock = $('dock');
+    dock.textContent = '';
+    if (state.phase === 'ask') {
+      const b = mk('button', 'btn', 'Prüfen');
+      b.disabled = !allFilled();
+      b.addEventListener('click', submitNumeric);
+      dock.appendChild(b);
+      return;
+    }
+    const b = mk('button', 'btn', state.idx + 1 >= state.queue.length ? 'Runde beenden' : 'Weiter');
+    b.addEventListener('click', next);
+    dock.appendChild(b);
+  }
+
+  function submitNumeric() {
+    const c = current();
+    const inputs = [...document.querySelectorAll('.field input')];
+    let allOk = inputs.length === c.fields.length;
+    inputs.forEach((inp, i) => {
+      const ok = fieldOk(inp.value, c.fields[i]);
+      const row = inp.closest('.field');
+      row.dataset.s = ok ? 'ok' : 'bad';
+      inp.readOnly = true;
+      if (!ok) allOk = false;
+    });
+
+    state.phase = 'done';
+    const r = rec(c.id);
+    r.s++;
+    r.t = Date.now();
+    if (allOk) { r.r++; r.b = Math.min(5, r.b + 1); state.round.right++; }
+    else { r.w++; r.b = 0; state.round.wrong++; }
+    saveProgress();
+
+    const ans = mk('div', 'answer');
+    const want = c.fields.map(f => (f.u === '%' ? f.v + ' %' : f.v + ' €')).join(' · ');
+    ans.appendChild(mk('span', 'verdict ' + (allOk ? 'ok' : 'bad'),
+      allOk ? 'Richtig – alle Werte stimmen.' : 'Nicht alle Werte stimmen.'));
+    ans.appendChild(mk('div', '', 'Erwartet: ' + want));
+    document.querySelector('.card').appendChild(ans);
+    renderDockNum();
+    renderStats();
   }
 
   function paintOptions(show) {
